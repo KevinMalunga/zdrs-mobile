@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "ZDRS",
+    "slug": "zdrs-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070d1a",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#070d1a"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "zm.gov.police.zdrs",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Required for scanning device IMEI barcodes.",
+        "NSPhotoLibraryUsageDescription": "Required for attaching device photos to reports."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#070d1a"
+      },
+      "softwareKeyboardLayoutMode": "pan",
+      "package": "zm.gov.police.zdrs",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#d08928",
+          "sounds": []
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e1f58087-a2a4-4ec4-acf3-0cdbbf16c001"
+      }
+    },
+    "owner": "kevindaniels-organization"
+  }
+}

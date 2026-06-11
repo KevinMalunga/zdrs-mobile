@@ -1,0 +1,32 @@
+node_modules/
+.expo/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Native
+*.pbxproj -text
+
+# Metro
+.metro-health-check*
+
+# Local env files
+.env*.local
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
