@@ -1,7 +1,7 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const BASE = 'http://10.53.188.52:3001/api';
+const BASE = 'http://10.103.57.52:3001/api';
 
 const TOKEN_KEY = 'zdrs_token';
 

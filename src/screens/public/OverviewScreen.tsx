@@ -18,7 +18,7 @@ export default function OverviewScreen({ navigation, user, myReports, notificati
       <View style={S.topBar}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Ionicons name="shield-checkmark" size={20} color={C.copper} />
-          <Text style={{ fontWeight: '800', color: C.text, fontSize: 15 }}>ZDRS</Text>
+          <Text style={{ fontWeight: '800', color: C.text, fontSize: 15 }}>SDS</Text>
         </View>
         <View style={{ flex: 1 }} />
         <Badge label="Public User" color={C.green} bg={C.greenDim} />
@@ -26,7 +26,7 @@ export default function OverviewScreen({ navigation, user, myReports, notificati
       <ScrollView contentContainerStyle={S.scrollContent}>
 
         <Text style={S.h2}>Hello, {user?.name?.split(' ')[0]}</Text>
-        <Text style={[S.muted, { marginBottom: 16 }]}>Your ZDRS citizen dashboard</Text>
+        <Text style={[S.muted, { marginBottom: 16 }]}>Your SDS citizen dashboard</Text>
 
         {notified.length > 0 && (
           <View style={{ backgroundColor: C.infoDim, borderWidth: 1, borderColor: `${C.info}40`, borderRadius: 10, padding: 14, marginBottom: 14, flexDirection: 'row', alignItems: 'flex-start' }}>

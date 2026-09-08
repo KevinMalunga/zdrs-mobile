@@ -17,7 +17,7 @@ export default function LandingScreen({ onSelectRole }: any) {
   const cards = [
     { id: 'public',  title: 'Report a Device', sub: 'Citizens & device owners',  desc: 'Report theft, track recovery, receive SMS & email notifications.' },
     { id: 'officer', title: 'Police Access',   sub: 'Officers & investigators',  desc: 'Log recovered devices, run IMEI matching, send owner notifications.' },
-    { id: 'admin',   title: 'Admin Console',   sub: 'System administrators',      desc: 'Full admin features available on the ZDRS web application.' },
+    { id: 'admin',   title: 'Admin Console',   sub: 'System administrators',      desc: 'Full admin features available on the SDS web application.' },
   ];
 
   return (
@@ -28,7 +28,7 @@ export default function LandingScreen({ onSelectRole }: any) {
           <View style={{ width: 72, height: 72, backgroundColor: C.copperDim, borderRadius: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.copper, marginBottom: 16 }}>
             <Ionicons name="shield-checkmark" size={36} color={C.copper} />
           </View>
-          <Text style={[S.h1, { textAlign: 'center' }]}>Zambia Device{'\n'}Recovery System</Text>
+          <Text style={[S.h1, { textAlign: 'center' }]}>Stolen Device Reporting{'\n'}and Matching System</Text>
           <Text style={[S.muted, { textAlign: 'center', marginTop: 8, paddingHorizontal: 20 }]}>
             Connecting recovered devices with their rightful owners through the Zambia Police Service CID
           </Text>

@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { C, ROLE_CFG } from '../../constants/colors';
 import { S } from '../../constants/styles';
 import { Badge, Button, Input } from '../../components/ui/index';
-import { loginUser } from '../../services/firebase';
+import { loginUser, resetPassword } from '../../services/firebase';
 
 export default function LoginScreen({ navigation, route, onLogin }: any) {
   const role = route?.params?.role || 'public';
@@ -18,6 +18,8 @@ export default function LoginScreen({ navigation, route, onLogin }: any) {
   const [errors,    setErrors]    = useState<any>({});
   const [loading,   setLoading]   = useState(false);
   const [showPw,    setShowPw]    = useState(false);
+  const [resetMsg,  setResetMsg]  = useState('');
+  const [resetting, setResetting] = useState(false);
 
   const handleLogin = async () => {
     const e: any = {};
@@ -39,6 +41,24 @@ export default function LoginScreen({ navigation, route, onLogin }: any) {
     }
   };
 
+  const handleForgotPassword = async () => {
+    setResetMsg('');
+    if (!email.trim()) {
+      setErrors({ email: 'Enter your email above first, then tap "Forgot password?"' });
+      return;
+    }
+    setResetting(true);
+    setErrors({});
+    try {
+      await resetPassword(email.trim().toLowerCase());
+      setResetMsg('If an account exists for that email, a password reset link has been sent. Check your inbox (and spam folder).');
+    } catch (err: any) {
+      setErrors({ general: err.message || 'Could not send reset email.' });
+    } finally {
+      setResetting(false);
+    }
+  };
+
   return (
     <SafeAreaView style={S.safe}>
       <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
@@ -46,7 +66,7 @@ export default function LoginScreen({ navigation, route, onLogin }: any) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginRight: 12 }}>
           <Text style={{ color: C.muted, fontSize: 14 }}>← Back</Text>
         </TouchableOpacity>
-        <Text style={{ fontWeight: '800', color: C.text, fontSize: 14, flex: 1 }}>ZDRS</Text>
+        <Text style={{ fontWeight: '800', color: C.text, fontSize: 14, flex: 1 }}>SDS</Text>
         <Badge label={rc.label} color={rc.color} bg={rc.dim} />
       </View>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
@@ -70,6 +90,12 @@ export default function LoginScreen({ navigation, route, onLogin }: any) {
             </View>
           )}
 
+          {resetMsg ? (
+            <View style={{ backgroundColor: C.blueDim, borderLeftWidth: 3, borderLeftColor: C.blue, borderRadius: 7, padding: 12, marginBottom: 14 }}>
+              <Text style={{ color: C.text, fontSize: 13 }}>{resetMsg}</Text>
+            </View>
+          ) : null}
+
           {isOfficer ? (
             <Input label="BADGE / OFFICER ID" value={officerId} onChangeText={setOfficerId}
               placeholder="e.g. ZPS-001" autoCapitalize="characters" error={errors.officerId} />
@@ -80,9 +106,18 @@ export default function LoginScreen({ navigation, route, onLogin }: any) {
 
           <Input label="PASSWORD" value={password} onChangeText={setPassword}
             placeholder="••••••••" secureTextEntry={!showPw} error={errors.password} />
-          <TouchableOpacity onPress={() => setShowPw(p => !p)} style={{ alignSelf: 'flex-end', marginTop: -8, marginBottom: 16 }}>
-            <Text style={{ color: C.muted, fontSize: 12 }}>{showPw ? 'Hide' : 'Show'} password</Text>
-          </TouchableOpacity>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: -8, marginBottom: 16 }}>
+            {role === 'public' ? (
+              <TouchableOpacity onPress={handleForgotPassword} disabled={resetting}>
+                <Text style={{ color: C.copper, fontSize: 12, fontWeight: '700' }}>
+                  {resetting ? 'Sending…' : 'Forgot password?'}
+                </Text>
+              </TouchableOpacity>
+            ) : <View />}
+            <TouchableOpacity onPress={() => setShowPw(p => !p)}>
+              <Text style={{ color: C.muted, fontSize: 12 }}>{showPw ? 'Hide' : 'Show'} password</Text>
+            </TouchableOpacity>
+          </View>
 
           <Button title={loading ? 'Signing in…' : 'Sign In'} onPress={handleLogin} loading={loading} full />
 
@@ -110,7 +145,7 @@ export default function LoginScreen({ navigation, route, onLogin }: any) {
 
           {role === 'public' && (
             <TouchableOpacity onPress={() => navigation.navigate('Register')} style={{ marginTop: 16, alignItems: 'center' }}>
-              <Text style={S.muted}>New to ZDRS? <Text style={{ color: C.copper, fontWeight: '700' }}>Create an account</Text></Text>
+              <Text style={S.muted}>New to SDS? <Text style={{ color: C.copper, fontWeight: '700' }}>Create an account</Text></Text>
             </TouchableOpacity>
           )}
         </ScrollView>

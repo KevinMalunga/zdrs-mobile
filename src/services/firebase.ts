@@ -27,6 +27,7 @@ const {
   getReactNativePersistence,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut,
   onAuthStateChanged,
 } = firebaseAuth;
@@ -167,16 +168,39 @@ export async function logoutUser(): Promise<void> {
   if (auth) await signOut(auth);
 }
 
+// Public users only — officers use synthetic emails that can't receive mail,
+// so the reset link is sent to the real email a public user registered with.
+export async function resetPassword(email: string): Promise<void> {
+  if (!auth) throw new Error('Firebase not initialized');
+  try {
+    await sendPasswordResetEmail(auth, email);
+  } catch (e: any) {
+    if (e.code === 'auth/invalid-email') throw new Error('That email address is not valid.');
+    // Don't reveal whether an account exists — treat "not found" as success.
+    if (e.code === 'auth/user-not-found') return;
+    throw new Error('Could not send the reset email. Please try again.');
+  }
+}
+
 // ─── Reports (stolenReports) ─────────────────────────────────────────────────
 
-export async function listReports(): Promise<any[]> {
+// When userId is passed (public users), only that owner's reports are fetched —
+// other citizens' reports never reach the device. Officers/admins call with no
+// argument and get the full list. The userId query avoids orderBy to sidestep a
+// Firestore composite-index requirement; results are sorted in JS instead
+// (same approach as listDevices).
+export async function listReports(userId?: string): Promise<any[]> {
   if (!db) throw new Error('Firebase not initialized');
-  const q = query(collection(db, 'stolenReports'), orderBy('dateReported', 'desc'));
+  const q = userId
+    ? query(collection(db, 'stolenReports'), where('userId', '==', userId))
+    : query(collection(db, 'stolenReports'), orderBy('dateReported', 'desc'));
   const snap = await getDocs(q);
-  return snap.docs.map(d => {
+  const reports = snap.docs.map(d => {
     const data = d.data();
     return { ...data, id: d.id, createdAt: tsToStr(data.createdAt), updatedAt: tsToStr(data.updatedAt) };
   });
+  if (userId) reports.sort((a: any, b: any) => (b.dateReported || '').localeCompare(a.dateReported || ''));
+  return reports;
 }
 
 export async function createReport(data: any, user: any): Promise<any> {

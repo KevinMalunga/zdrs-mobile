@@ -40,7 +40,7 @@ export default function AdminProfileScreen({ user, onLogout }: any) {
         </View>
         <View style={[S.card, { marginTop: 14 }]}>
           <Text style={{ color: C.muted, fontSize: 12, lineHeight: 18 }}>
-            Admin read-only view. Full management features including user accounts, station configuration, and system settings are available on the ZDRS Web Application.
+            Admin read-only view. Full management features including user accounts, station configuration, and system settings are available on the SDS Web Application.
           </Text>
         </View>
         <Button title="Sign Out" secondary onPress={onLogout} style={{ marginTop: 16 }} full />

@@ -35,7 +35,7 @@ export default function AdminOverviewScreen({ navigation, user, stolenReports, r
       <View style={S.topBar}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Ionicons name="settings-outline" size={20} color={C.copper} />
-          <Text style={{ fontWeight: '800', color: C.text, fontSize: 15 }}>ZDRS Admin</Text>
+          <Text style={{ fontWeight: '800', color: C.text, fontSize: 15 }}>SDS Admin</Text>
         </View>
         <View style={{ flex: 1 }} />
         <Badge label="Administrator" color={C.purple} bg={C.purpleDim} />

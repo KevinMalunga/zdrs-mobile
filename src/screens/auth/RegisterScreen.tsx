@@ -48,7 +48,7 @@ export default function RegisterScreen({ navigation, onRegister }: any) {
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Text style={{ color: C.muted, fontSize: 14 }}>← Back</Text>
         </TouchableOpacity>
-        <Text style={{ fontWeight: '800', color: C.text, fontSize: 14, flex: 1, textAlign: 'center' }}>ZDRS</Text>
+        <Text style={{ fontWeight: '800', color: C.text, fontSize: 14, flex: 1, textAlign: 'center' }}>SDS</Text>
         <View style={{ width: 60 }} />
       </View>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>

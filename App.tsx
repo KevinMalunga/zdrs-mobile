@@ -70,7 +70,7 @@ export default function App() {
             setCurrentUser(u);
             setUserRole(u.role);
             setIsLoggedIn(true);
-            await loadDashboardData(u.role);
+            await loadDashboardData(u);
           }
         } catch (err: any) {
           console.error('[AuthState]', err.message);
@@ -100,12 +100,13 @@ export default function App() {
     }));
   }, [stolenReports, currentUser]);
 
-  const loadDashboardData = useCallback(async (role: string) => {
+  const loadDashboardData = useCallback(async (user: any) => {
     try {
+      const role = user.role;
       if (role === 'public') {
         const [rpts, devs] = await Promise.all([
-          listReports(),
-          listDevices(),
+          listReports(user.id),
+          listDevices(user.id),
         ]);
         setStolenReports(rpts);
         setRegisteredDevices(devs);
@@ -207,7 +208,7 @@ export default function App() {
     setCurrentUser(user);
     setUserRole(user.role);
     setIsLoggedIn(true);
-    await loadDashboardData(user.role);
+    await loadDashboardData(user);
   };
 
   const handleRegister = async (token: string, user: any) => {
